@@ -1,0 +1,16 @@
+{
+  "name": "jmode-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Strict JSON gate for recorded model output",
+  "author": "Daniel Ramos",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
