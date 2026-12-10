@@ -29,6 +29,17 @@ test("ignores repeated keys in sibling objects", () => {
   assert.deepEqual(offenses, []);
 });
 
+test("finds a duplicate nested inside an object value", () => {
+  const offenses = findDuplicateKeys('{"meta":{"k":1,"k":2}}');
+  assert.equal(offenses.length, 1);
+  assert.match(offenses[0].message, /duplicate key "k"/);
+});
+
+test("keeps scanning after the first duplicate", () => {
+  const offenses = findDuplicateKeys('{"a":1,"a":2,"a":3}');
+  assert.equal(offenses.length, 2);
+});
+
 test("computes byte offsets for multibyte text", () => {
   const offense = toOffense("é", 1, "probe");
   assert.equal(offense.byte, 2);
